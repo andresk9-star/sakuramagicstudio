@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura Magic Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#fff5f8;
+overflow-x:hidden;
+}
+
+/* 🌸 FLORES MEJORADAS */
+.sakura{
+position:fixed;
+top:-50px;
+width:15px;
+height:15px;
+background: radial-gradient(circle, #ffb6d9, #ff6fa5);
+border-radius:50%;
+opacity:0.8;
+animation:fall linear infinite, sway ease-in-out infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+@keyframes sway{
+0%{margin-left:0;}
+50%{margin-left:30px;}
+100%{margin-left:0;}
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(135deg,#f8c8dc,#f3a6c0);
+color:#7a2c5b;
+}
+
+.hero h1{
+font-size:3rem;
+animation:fadeIn 1.5s ease;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* SECCIONES */
+section{
+max-width:1000px;
+margin:40px auto;
+padding:30px;
+background:white;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+opacity:0;
+transform:translateY(30px);
+transition:0.8s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CARDS */
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1;
+min-width:250px;
+background:#fff0f5;
+padding:20px;
+border-radius:10px;
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* BOTÓN */
+.buy-btn{
+margin-top:10px;
+background:#ff5c8a;
+padding:10px;
+border-radius:20px;
+cursor:pointer;
+color:white;
+transition:0.3s;
+}
+
+.buy-btn:hover{
+background:#e04375;
+transform:scale(1.05);
+}
+
+/* GALERÍA */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.08) rotate(1deg);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#f8c8dc;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🌸 FLORES -->
+<script>
+for(let i=0;i<40;i++){
+let sakura=document.createElement("div");
+sakura.className="sakura";
+sakura.style.left=Math.random()*100+"vw";
+sakura.style.animationDuration=(8+Math.random()*6)+"s";
+sakura.style.width=(10+Math.random()*10)+"px";
+sakura.style.height=sakura.style.width;
+document.body.appendChild(sakura);
+}
+</script>
+
+<div class="hero">
+<h1>🌸 Sakura Magic Studio</h1>
+<p>Damos vida a tus ideas</p>
+</div>
+
+<section>
+<h2>👩‍💼 Sobre la empresa</h2>
+<p><strong>Salomé Quintero Hernández</strong></p>
+<p>Diseñadora, animadora, publicista y editora.</p>
+</section>
+
+<section>
+<h2>🎨 Servicios</h2>
+<div class="cards">
+<div class="card">Dibujos digitales</div>
+<div class="card">Animaciones</div>
+<div class="card">Contenido</div>
+</div>
+</section>
+
+<section>
+<h2>💰 Planes</h2>
+<div class="cards">
+<div class="card">
+<h3>Básico</h3>
+<p>$50.000</p>
+<div class="buy-btn">Contratar</div>
+</div>
+<div class="card">
+<h3>Intermedio</h3>
+<p>$120.000</p>
+<div class="buy-btn">Contratar</div>
+</div>
+<div class="card">
+<h3>Empresarial</h3>
+<p>$300.000</p>
+<div class="buy-btn">Contratar</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>🖼️ Portafolio</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81">
+<img src="https://images.unsplash.com/photo-1611605698335-8b1569810432">
+<img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa">
+<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d">
+</div>
+</section>
+
+<section>
+<h2>📊 Finanzas</h2>
+<p>Ingreso: $1.750.000</p>
+<p>Gastos: $80.000</p>
+<p>Ganancia: $1.670.000</p>
+</section>
+
+<footer>
+<p>© 2026 Sakura Magic Studio</p>
+</footer>
+
+<script>
+// animación scroll
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", ()=>{
+sections.forEach(sec=>{
+let top=sec.getBoundingClientRect().top;
+if(top < window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
